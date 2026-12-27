@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varadhan E | Data Analyst, MIS and Reporting | Chennai</title>
+<meta name="description" content="Varadhan E is a Data Analyst with 10 years in MIS reporting and HR operations. Advanced Excel, Power BI, Power Query and report automation. Based in Chennai.">
+<meta property="og:title" content="Varadhan E | Data Analyst">
+<meta property="og:description" content="10 years in MIS reporting and HR operations. Advanced Excel, Power BI, Power Query and report automation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EEF1F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F4; --sheet:#FFFFFF; --line:#D5DBE1; --ink:#14202B; --muted:#55636F;
+  --green:#1D6F42; --green-soft:#E3F1E9; --amber:#F2C811; --link:#1B5FB5;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0E1620; --sheet:#15212D; --line:#27384A; --ink:#E8EEF3; --muted:#9AABB9;
+  --green:#3FB57A; --green-soft:#173326; --link:#7DB4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1620; --sheet:#15212D; --line:#27384A; --ink:#E8EEF3; --muted:#9AABB9;
+    --green:#3FB57A; --green-soft:#173326; --link:#7DB4F2;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:2px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:22px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:10px 18px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn:hover{background:var(--green-soft)}
+.btn.primary:hover{background:var(--green)}
+.btn.small{padding:7px 14px;font-size:.88rem}
+.icon-btn{width:38px;height:38px;border-radius:6px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;font-size:1.05rem}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,7.2vw,5.4rem);line-height:.98;letter-spacing:-.03em;margin:0 0 6px}
+.hero .jobtitle{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--green);margin:0 0 22px}
+.hero p.lead{font-size:1.18rem;max-width:34em;margin:0 0 28px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* worksheet */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(20,32,43,.45)}
+.fbar{display:flex;align-items:center;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.85rem;background:var(--bg)}
+.fbar .ref{width:64px;text-align:center;padding:9px 0;border-right:1px solid var(--line);color:var(--muted)}
+.fbar .fx{padding:9px 12px;color:var(--green);font-style:italic;border-right:1px solid var(--line)}
+.fbar .formula{padding:9px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.cols,.row{display:grid;grid-template-columns:34px 1fr 1fr}
+.cols{background:var(--bg);font-family:var(--mono);font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.cols span,.rowh{padding:5px 0;text-align:center;border-right:1px solid var(--line)}
+.rowh{background:var(--bg);font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.cell{position:relative;text-align:left;padding:22px 18px 18px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--sheet);color:var(--ink);font:inherit;cursor:pointer;min-height:118px}
+.cell:hover{background:var(--green-soft)}
+.cell .num{display:block;font-family:var(--display);font-weight:700;font-size:2.7rem;line-height:1;letter-spacing:-.02em}
+.cell .lab{display:block;margin-top:8px;font-size:.88rem;color:var(--muted);line-height:1.35}
+.cell[aria-pressed="true"]{outline:2.5px solid var(--green);outline-offset:-2.5px;background:var(--sheet)}
+.cell[aria-pressed="true"]::after{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:var(--green);border:2px solid var(--sheet);z-index:2}
+.explain{padding:14px 18px;font-size:.95rem;color:var(--muted);min-height:76px}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--bg);font-size:.82rem}
+.tabs a{padding:8px 16px;color:var(--muted);text-decoration:none;border-right:1px solid var(--line)}
+.tabs a:first-child{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--green)}
+.tabs a:hover{color:var(--ink)}
+
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+section.block h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
+section.block .sub{color:var(--muted);margin:0 0 32px;max-width:40em}
+
+/* skills */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font:500 .9rem var(--body);padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.skill-row{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.skill-row:last-child{border-bottom:1px solid var(--line)}
+.skill-row[hidden]{display:none}
+.skill-row h3{margin:0;font-size:1rem;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{padding:4px 11px;border:1px solid var(--line);background:var(--sheet);border-radius:4px;font-size:.92rem}
+.tags li.key{border-color:var(--green);background:var(--green-soft);font-weight:600}
+
+/* experience */
+.role{position:relative;padding:0 0 38px 30px;border-left:2px solid var(--line);margin-left:6px}
+.role:last-child{padding-bottom:0}
+.role::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--sheet);border:3px solid var(--green);border-radius:50%}
+.role.now::before{background:var(--amber);border-color:var(--amber)}
+.role h3{font-family:var(--display);font-size:1.35rem;margin:0}
+.role .where{margin:2px 0 10px;color:var(--muted);font-size:.97rem}
+.role ul{margin:0;padding-left:20px;max-width:46em}
+.role li{margin-bottom:6px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr auto;gap:8px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.proj:last-of-type{border-bottom:1px solid var(--line)}
+.proj h3{font-family:var(--display);font-size:1.3rem;margin:0}
+.proj p{margin:4px 0 10px;max-width:42em;color:var(--ink)}
+.proj .tags li{font-size:.84rem}
+.proj .go{align-self:center}
+
+/* education + contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two h3{margin:0 0 6px;font-size:1.05rem}
+.two p{margin:0 0 4px}
+.contact-big{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.8rem);line-height:1.12;letter-spacing:-.02em;max-width:18em;margin:0 0 26px}
+.clist{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px}
+.clist span{display:inline-block;width:92px;color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:40px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top nav{display:none}
+  .skill-row{grid-template-columns:1fr;gap:10px}
+  .proj{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr;gap:28px}
+  .cell .num{font-size:2.2rem}
+  .cell{min-height:108px;padding:18px 14px 14px}
+  .fbar .fx{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  .top,.filters,.icon-btn,.cta,.tabs,.proj .go{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .skill-row[hidden]{display:grid!important}
+  section.block{padding:18pt 0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Varadhan E</a>
+    <nav aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">&#9680;</button>
+    <a class="btn primary small" href="Varadhan_E_Resume.pdf" download>Download resume</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Varadhan E</h1>
+      <p class="jobtitle">Data Analyst, MIS and Reporting</p>
+      <p class="lead">I turn messy data into reports that leaders act on. Ten years in MIS reporting and HR operations, building Excel and Power BI dashboards that senior management reviews every week.</p>
+      <div class="cta">
+        <a class="btn primary" href="Varadhan_E_Resume.pdf" download>Download resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/varadhancst" target="_blank" rel="noopener">View LinkedIn</a>
+        <a class="btn" href="mailto:varadhancst@gmail.com">Send an email</a>
+      </div>
+    </div>
+
+    <div class="sheet" aria-label="Key numbers. Select a cell to see what it means.">
+      <div class="fbar" aria-live="polite">
+        <div class="ref" id="ref">A2</div>
+        <div class="fx">fx</div>
+        <div class="formula" id="formula">=YEARS(mis_and_hr_experience)</div>
+      </div>
+      <div class="cols" aria-hidden="true"><span></span><span>A</span><span>B</span></div>
+      <div class="row">
+        <div class="rowh" aria-hidden="true">2</div>
+        <button class="cell" type="button" data-ref="A2" data-formula="=YEARS(mis_and_hr_experience)" data-text="Ten years across MIS reporting, HR operations and executive support." data-val="10" data-suffix="" aria-pressed="true"><span class="num">10</span><span class="lab">Years in MIS and HR operations</span></button>
+        <button class="cell" type="button" data-ref="B2" data-formula="=1-(after_macros/before_macros)" data-text="Excel macros cut manual reporting effort by about 40 percent." data-val="40" data-suffix="%" aria-pressed="false"><span class="num">40%</span><span class="lab">Less manual reporting effort</span></button>
+      </div>
+      <div class="row">
+        <div class="rowh" aria-hidden="true">3</div>
+        <button class="cell" type="button" data-ref="A3" data-formula="=COUNTA(candidate_client_database)" data-text="Candidate and client databases of 500+ records, maintained with no duplicates." data-val="500" data-suffix="+" aria-pressed="false"><span class="num">500+</span><span class="lab">Records kept duplicate-free</span></button>
+        <button class="cell" type="button" data-ref="B3" data-formula="=COUNTA(employee_records)" data-text="HR records for 200+ employees, covering onboarding, payroll coordination, PF and statutory documentation." data-val="200" data-suffix="+" aria-pressed="false"><span class="num">200+</span><span class="lab">Employee records managed</span></button>
+      </div>
+      <div class="explain" id="explain">Ten years across MIS reporting, HR operations and executive support.</div>
+      <div class="tabs" aria-hidden="true"><a href="#top" tabindex="-1">Summary</a><a href="#experience" tabindex="-1">Experience</a><a href="#projects" tabindex="-1">Projects</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">What I use every day to collect, clean, analyse and report data. Highlighted skills are my strongest.</p>
+    <div class="filters" role="group" aria-label="Filter skills">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="analysis" aria-pressed="false">Analysis and reporting</button>
+      <button class="chip" type="button" data-f="hr" aria-pressed="false">HR operations</button>
+      <button class="chip" type="button" data-f="business" aria-pressed="false">Business and admin</button>
+      <button class="chip" type="button" data-f="tools" aria-pressed="false">Tools</button>
+    </div>
+
+    <div class="skill-row" data-g="analysis">
+      <h3>Analysis and reporting</h3>
+      <ul class="tags">
+        <li class="key">Advanced Excel</li><li class="key">Power BI</li><li class="key">Power Query</li><li class="key">DAX</li>
+        <li>Pivot Tables</li><li>VLOOKUP and HLOOKUP</li><li>SUMIF and COUNTIF</li><li>Excel macros</li><li>KPI dashboards</li><li>Data validation</li><li>Report automation</li>
+      </ul>
+    </div>
+    <div class="skill-row" data-g="hr">
+      <h3>HR operations</h3>
+      <ul class="tags">
+        <li>Onboarding</li><li>Payroll coordination</li><li>PF and statutory compliance</li><li>Employee records</li><li>Recruitment analytics</li><li>Naukri RMS</li><li>LinkedIn Sales Navigator</li>
+      </ul>
+    </div>
+    <div class="skill-row" data-g="business">
+      <h3>Business and admin</h3>
+      <ul class="tags">
+        <li>Executive assistance</li><li>Vendor coordination</li><li>Documentation</li><li>Business development support</li><li>Stakeholder communication</li>
+      </ul>
+    </div>
+    <div class="skill-row" data-g="tools">
+      <h3>Tools</h3>
+      <ul class="tags">
+        <li>Microsoft Office</li><li>Google Workspace</li><li>SAP (basic)</li><li>Canva</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Ten years across reporting, HR operations and manufacturing.</p>
+
+    <article class="role now">
+      <h3>Lead Executive: MIS, HR Operations and Business Development</h3>
+      <p class="where">Talent Infinity, January 2022 to present</p>
+      <ul>
+        <li>Built recruitment analytics and KPI dashboards in Excel and Power BI that senior leadership reviews every week.</li>
+        <li>Automated reporting with Excel macros, cutting manual effort by about 40%.</li>
+        <li>Managed MIS reports, candidate and client databases of 500+ records with no duplicates, Naukri RMS and LinkedIn tools, and vendor empanelment.</li>
+      </ul>
+    </article>
+
+    <article class="role">
+      <h3>HR Generalist</h3>
+      <p class="where">L&amp;T Valves Ltd, Kanchipuram, March 2018 to November 2021</p>
+      <ul>
+        <li>Ran onboarding, documentation and HR records for 200+ employees.</li>
+        <li>Coordinated payroll and handled PF and statutory documentation.</li>
+        <li>Prepared attendance and leave MIS for management.</li>
+      </ul>
+    </article>
+
+    <article class="role">
+      <h3>Operations Supervisor</h3>
+      <p class="where">Sanmina SCI India, June 2014 to July 2017</p>
+      <ul>
+        <li>Tracked production data and prepared audit documentation.</li>
+        <li>Maintained HSSE and safety compliance records.</li>
+      </ul>
+    </article>
+
+    <article class="role">
+      <h3>Operations Team Lead</h3>
+      <p class="where">Vetri Software Solutions, July 2010 to April 2011</p>
+      <ul>
+        <li>Coordinated a team and day-to-day operations.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h2>Dashboard projects</h2>
+    <p class="sub">Excel dashboards I built and shared publicly. Each comes as a blank template and a version with sample data.</p>
+
+    <article class="proj">
+      <div>
+        <h3>Personal finance dashboard</h3>
+        <p>Tracks income, expenses and savings in one Excel dashboard, so you can see where money goes each month.</p>
+        <ul class="tags"><li>Excel</li><li>Pivot Tables</li><li>Charts</li></ul>
+      </div>
+      <a class="btn small go" href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Recruiter dashboard</h3>
+        <p>For agency and in-house recruiters. Follows the candidate pipeline, daily activity, open requirements and targets.</p>
+        <ul class="tags"><li>Excel</li><li>Recruitment analytics</li><li>KPI tracking</li></ul>
+      </div>
+      <a class="btn small go" href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>2027 goal and habit tracker</h3>
+        <p>Plan your goals and track daily habits through the year, with a dashboard that shows your progress.</p>
+        <ul class="tags"><li>Excel</li><li>Dashboards</li><li>Conditional formatting</li></ul>
+      </div>
+      <a class="btn small go" href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <h3>M.Sc. Computer Science and Technology</h3>
+      <p>Pachaiyappa&rsquo;s College, University of Madras</p>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <h3>Tamil</h3>
+      <p>Native</p>
+      <h3 style="margin-top:12px">English</h3>
+      <p>Professional fluency</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <p class="contact-big">Open to Data Analyst and MIS roles in Chennai.</p>
+    <ul class="clist">
+      <li><span>Email</span><a href="mailto:varadhancst@gmail.com">varadhancst@gmail.com</a></li>
+      <li><span>Phone</span><a href="tel:+919047343320">+91 90473 43320</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/varadhancst" target="_blank" rel="noopener">linkedin.com/in/varadhancst</a></li>
+      <li><span>Location</span>Chennai, Tamil Nadu, India</li>
+    </ul>
+    <a class="btn primary" href="Varadhan_E_Resume.pdf" download>Download resume</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr">2026</span> Varadhan E</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // theme
+  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0E1620';
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // worksheet cells
+  var cells=document.querySelectorAll('.cell');
+  var ref=document.getElementById('ref'),formula=document.getElementById('formula'),explain=document.getElementById('explain');
+  cells.forEach(function(c){
+    c.addEventListener('click',function(){
+      cells.forEach(function(o){o.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      ref.textContent=c.dataset.ref;
+      formula.textContent=c.dataset.formula;
+      explain.textContent=c.dataset.text;
+    });
+  });
+
+  // count up once on load
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    cells.forEach(function(c){
+      var n=c.querySelector('.num'),target=+c.dataset.val,suf=c.dataset.suffix,start=null;
+      function step(t){
+        if(!start)start=t;
+        var p=Math.min((t-start)/900,1),e=1-Math.pow(1-p,3);
+        n.textContent=Math.round(target*e)+suf;
+        if(p<1)requestAnimationFrame(step);
+      }
+      n.textContent='0'+suf;
+      requestAnimationFrame(step);
+    });
+  }
+
+  // skill filters
+  var chips=document.querySelectorAll('.chip'),rows=document.querySelectorAll('.skill-row');
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(o){o.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      var f=ch.dataset.f;
+      rows.forEach(function(r){r.hidden=(f!=='all'&&r.dataset.g!==f);});
+    });
+  });
+})();
+</script>
+</body>
+</html>
